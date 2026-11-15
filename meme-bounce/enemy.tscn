@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cp3iy7vblshlb"]
+
+[ext_resource type="Texture2D" uid="uid://dyi72cayt01wj" path="res://Assets/Enemies/New Piskel (1).png" id="1_3yqyl"]
+[ext_resource type="Script" uid="uid://b10auvxbg0wsl" path="res://enemy.gd" id="1_wujgv"]
+[ext_resource type="Texture2D" uid="uid://cbylvp2e34fho" path="res://Assets/Enemies/New Piskel (2).png" id="2_wujgv"]
+[ext_resource type="Texture2D" uid="uid://674hcfp5qife" path="res://Assets/Enemies/New Piskel (7).png" id="3_hb8ge"]
+[ext_resource type="Texture2D" uid="uid://bjwy3e35ftp7b" path="res://Assets/Enemies/New Piskel (4).png" id="4_e1ltt"]
+[ext_resource type="Texture2D" uid="uid://cc5idoct4o2jh" path="res://Assets/Enemies/New Piskel (3).png" id="5_dxifv"]
+[ext_resource type="Texture2D" uid="uid://btrjexe0awl84" path="res://Assets/Enemies/New Piskel (5).png" id="6_pwjut"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0g06"]
+atlas = ExtResource("1_3yqyl")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ar8e5"]
+atlas = ExtResource("1_3yqyl")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_doop2"]
+atlas = ExtResource("2_wujgv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hcft"]
+atlas = ExtResource("2_wujgv")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnovl"]
+atlas = ExtResource("3_hb8ge")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmwgi"]
+atlas = ExtResource("3_hb8ge")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2u8i"]
+atlas = ExtResource("4_e1ltt")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otto8"]
+atlas = ExtResource("4_e1ltt")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8q82m"]
+atlas = ExtResource("5_dxifv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epc7x"]
+atlas = ExtResource("5_dxifv")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7rgc"]
+atlas = ExtResource("6_pwjut")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdav3"]
+atlas = ExtResource("6_pwjut")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7xaro"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0g06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ar8e5")
+}],
+"loop": 1,
+"name": &"meme_1",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_doop2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hcft")
+}],
+"loop": 1,
+"name": &"meme_2",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnovl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmwgi")
+}],
+"loop": 1,
+"name": &"meme_3",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2u8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otto8")
+}],
+"loop": 1,
+"name": &"meme_4",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8q82m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epc7x")
+}],
+"loop": 1,
+"name": &"meme_5",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7rgc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdav3")
+}],
+"loop": 1,
+"name": &"meme_6",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gckpl"]
+size = Vector2(25, 23)
+
+[node name="enemy" type="Area2D" unique_id=645625292]
+script = ExtResource("1_wujgv")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1022288722]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1706675267]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_7xaro")
+animation = &"meme_1"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=403328229]
+position = Vector2(-3, -1)
+shape = SubResource("RectangleShape2D_gckpl")
