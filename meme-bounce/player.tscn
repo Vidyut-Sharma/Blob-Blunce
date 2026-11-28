@@ -1,58 +1,62 @@
 [gd_scene format=3 uid="uid://c7jxkh12j0lfp"]
 
-[ext_resource type="Script" uid="uid://bswrma8dobuyc" path="res://Scripts.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://b35ew4lgpxskp" path="res://Assets/Player/New Piskel (6).png" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://xgmxfhn3y7m1" path="res://Scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cvnvd16mlyqdt" path="res://Assets/Player/New Piskel (6) (1).png" id="2_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://bjf1jwqp40bdu" path="res://Assets/SFX/jumop22.MP3" id="3_i3pqv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
 atlas = ExtResource("2_i3pqv")
 region = Rect2(0, 32, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
-atlas = ExtResource("2_i3pqv")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
-atlas = ExtResource("2_i3pqv")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_m3akh"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_gckpl"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}],
+"loop": 1,
+"name": &"Fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}],
+"loop": 1,
+"name": &"Fly",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hqtel")
 }],
 "loop": 1,
-"name": &"Charge",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sweqy")
-}],
-"loop": 1,
-"name": &"Drop",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2hs0m")
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 5.0
+"name": &"Glide",
+"speed": 1.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_binxt"]
-size = Vector2(25.5, 23)
+[sub_resource type="CircleShape2D" id="CircleShape2D_gckpl"]
+radius = 13.0
 
-[node name="player" type="CharacterBody2D" unique_id=2013263325]
+[node name="Player" type="CharacterBody2D" unique_id=116460419]
 script = ExtResource("1_onrkg")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1074322167]
-position = Vector2(0, 1)
-sprite_frames = SubResource("SpriteFrames_m3akh")
-animation = &"Idle"
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=110061206]
+sprite_frames = SubResource("SpriteFrames_gckpl")
+animation = &"Fall"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1985174005]
-position = Vector2(-1, 0)
-shape = SubResource("RectangleShape2D_binxt")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2068089139]
+position = Vector2(-2, -2)
+shape = SubResource("CircleShape2D_gckpl")
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=582756248]
+stream = ExtResource("3_i3pqv")
+volume_db = 0.486

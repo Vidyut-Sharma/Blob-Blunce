@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c5klhgfj71ry8"]
+
+[ext_resource type="Script" uid="uid://dgotp2eorht0n" path="res://coin.gd" id="1_v7riw"]
+[ext_resource type="Texture2D" uid="uid://su2bjfc6vgyb" path="res://Assets/Obsticles and coins/coin.png" id="2_pdq0q"]
+[ext_resource type="AudioStream" uid="uid://sti5xj4me6dx" path="res://Assets/SFX/Coin Collect.mp3" id="3_w14il"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4etq"]
+atlas = ExtResource("2_pdq0q")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4fra"]
+atlas = ExtResource("2_pdq0q")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te2np"]
+atlas = ExtResource("2_pdq0q")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1j4n"]
+atlas = ExtResource("2_pdq0q")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m3akh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4etq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4fra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_te2np")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1j4n")
+}],
+"loop": 1,
+"name": &"Spin",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_binxt"]
+radius = 11.0
+
+[node name="Coin" type="Area2D" unique_id=1263927279]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_v7riw")
+
+[node name="CollectSound" type="AudioStreamPlayer2D" parent="." unique_id=19866694]
+position = Vector2(-1, 0)
+scale = Vector2(1.5, 1.5)
+stream = ExtResource("3_w14il")
+volume_db = -1.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=341721407]
+sprite_frames = SubResource("SpriteFrames_m3akh")
+animation = &"Spin"
+frame_progress = 0.23469973
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1487718769]
+shape = SubResource("CircleShape2D_binxt")

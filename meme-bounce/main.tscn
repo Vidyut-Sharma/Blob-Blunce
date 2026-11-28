@@ -1,33 +1,583 @@
-[gd_scene format=3 uid="uid://y0fk85qa7agh"]
+[gd_scene format=4 uid="uid://y0fk85qa7agh"]
 
 [ext_resource type="Texture2D" uid="uid://c1so4ixmafihn" path="res://Assets/Background/New Piskel.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://l1i8vai2786h" path="res://Scripts/camera.gd" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://c7jxkh12j0lfp" path="res://player.tscn" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://bd7cf80fj6fdv" path="res://enemy_spawner.gd" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://sy2ynf3cewos" path="res://Assets/Obsticles and coins/New Piskel (8).png" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://crinixoeynusw" path="res://Assets/SFX/Background music.wav" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://c5klhgfj71ry8" path="res://coin.tscn" id="6_7mycd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gckpl"]
-size = Vector2(1280, 80)
+size = Vector2(7330, 7)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
+texture = ExtResource("4_1bvp3")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.224976, -16, 10.026192, -16, 10.898033, 16, -10.680073, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11.224976, -16, 10.026192, -16, 10.571091, 16, -10.680073, 16)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(13.028189, 1.2411861, 13.158501, 6.1353035, 10.287415, 5.8040247, 10.229982, 16, -11.243553, 16, -11.135315, 5.8040247, -13.984319, 5.894552, -13.584585, 1.2411861)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.088527, -16, 10.865963, -16, 11.100086, -5.9586105, 13.7900505, -5.9652534, 13.993237, -0.9430554, -13.078894, -1.0203533, -13.078894, -5.823903, -10.033314, -5.901203)
+
+[sub_resource type="TileSet" id="TileSet_m3akh"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_lquwl")
 
 [node name="Main" type="Node2D" unique_id=1383660772]
-
-[node name="Background" type="Sprite2D" parent="." unique_id=1318668238]
-position = Vector2(640, 360)
-scale = Vector2(3.972, 4)
-texture = ExtResource("1_0xm2m")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=434219024]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1397019305]
-position = Vector2(640, 680)
+position = Vector2(3187, 444)
 shape = SubResource("RectangleShape2D_gckpl")
 
-[node name="player" parent="." unique_id=2013263325 instance=ExtResource("2_h2yge")]
-position = Vector2(230, 475)
-scale = Vector2(4, 4)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=1574699372]
+position = Vector2(3182, -267)
+shape = SubResource("RectangleShape2D_gckpl")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2022274804]
-position = Vector2(640, 360)
+[node name="World" type="Node2D" parent="." unique_id=1190624741]
 
-[node name="EnemySpawner" type="Node2D" parent="." unique_id=1642038499]
-script = ExtResource("3_h2yge")
+[node name="Background" type="Sprite2D" parent="World" unique_id=1318668238]
+position = Vector2(160, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background2" type="Sprite2D" parent="World" unique_id=986251492]
+position = Vector2(2575, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background3" type="Sprite2D" parent="World" unique_id=1776737283]
+position = Vector2(3832, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background4" type="Sprite2D" parent="World" unique_id=1437378669]
+position = Vector2(1346, 90.00001)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background5" type="Sprite2D" parent="World" unique_id=943978932]
+position = Vector2(5020, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background6" type="Sprite2D" parent="World" unique_id=700781579]
+position = Vector2(6216, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background7" type="Sprite2D" parent="World" unique_id=1667545914]
+position = Vector2(7388, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background8" type="Sprite2D" parent="World" unique_id=722036761]
+position = Vector2(8536.001, 89)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background9" type="Sprite2D" parent="World" unique_id=749396358]
+position = Vector2(9691.001, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background10" type="Sprite2D" parent="World" unique_id=312359212]
+position = Vector2(10870.001, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background11" type="Sprite2D" parent="World" unique_id=271506842]
+position = Vector2(12012, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background12" type="Sprite2D" parent="World" unique_id=497438658]
+position = Vector2(13000, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background13" type="Sprite2D" parent="World" unique_id=1200934119]
+position = Vector2(14165.001, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background14" type="Sprite2D" parent="World" unique_id=1728820939]
+position = Vector2(15331, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Background15" type="Sprite2D" parent="World" unique_id=1470042777]
+position = Vector2(16475.002, 90)
+scale = Vector2(3.972, 4)
+texture = ExtResource("1_0xm2m")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2022274804 node_paths=PackedStringArray("player")]
+position = Vector2(-33, 90)
+offset = Vector2(200, 0)
+script = ExtResource("2_1bvp3")
+player = NodePath("../Player")
 
 [node name="GameOverLayer" type="CanvasLayer" parent="." unique_id=1423767186]
+
+[node name="Player" parent="." unique_id=116460419 instance=ExtResource("2_h2yge")]
+position = Vector2(-35, 83)
+scale = Vector2(2.3, 2.3)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1186323708]
+process_mode = 3
+stream = ExtResource("5_lquwl")
+volume_db = -25.544
+autoplay = true
+
+[node name="TileMap" type="TileMap" parent="." unique_id=744801220]
+scale = Vector2(2.4, 2.4)
+tile_set = SubResource("TileSet_m3akh")
+format = 2
+
+[node name="Layer0" type="TileMapLayer" parent="TileMap" unique_id=1561288585]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAIAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAAAAAAAAAAAADAIAP//AAAAAAAAADAIAP7/AAAAAAAAADAIAP3/AAAAAAAAADAIAPz/AAAAAAAAADAMAP//AAAAAAAAADAMAP7/AAAAAAAAADAMAP3/AAAAAAAAADAMAPz/AAAAAAAAADAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAPAP3/AAAAAAAAADAPAPz/AAAAAAAAADAPAAEAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAAAAAAAAAAXAAUAAAAAAAAAAAAXAAQAAAAAAAAAAAAXAAAAAAAAAAAAADAXAP//AAAAAAAAADAXAP7/AAAAAAAAADAXAP3/AAAAAAAAADAXAPz/AAAAAAAAADAbAP3/AAAAAAAAADAbAPz/AAAAAAAAADAbAAEAAAAAAAAAAAAbAAIAAAAAAAAAAAAbAAMAAAAAAAAAAAAbAAQAAAAAAAAAAAAbAAUAAAAAAAAAAAAgAAUAAAAAAAAAAAAgAAEAAAAAAAAAADAgAAAAAAAAAAAAADAgAP//AAAAAAAAADAgAP7/AAAAAAAAADAgAP3/AAAAAAAAADAgAPz/AAAAAAAAADAkAAUAAAAAAAAAAAAkAAQAAAAAAAAAAAAkAAAAAAAAAAAAADAkAP//AAAAAAAAADAkAP7/AAAAAAAAADAkAP3/AAAAAAAAADAkAPz/AAAAAAAAADAnAP7/AAAAAAAAADAnAP3/AAAAAAAAADAnAPz/AAAAAAAAADAnAAIAAAAAAAAAAAAnAAMAAAAAAAAAAAAnAAQAAAAAAAAAAAAnAAUAAAAAAAAAAAAqAPz/AAAAAAAAADAqAAAAAAAAAAAAAAAqAAEAAAAAAAAAAAAqAAIAAAAAAAAAAAAqAAMAAAAAAAAAAAAqAAQAAAAAAAAAAAAqAAUAAAAAAAAAAAAxAAUAAAAAAAAAAAAxAAQAAAAAAAAAAAAxAAMAAAAAAAAAAAAxAAIAAAAAAAAAAAAxAAEAAAAAAAAAAAAxAPz/AAAAAAAAADAzAPz/AAAAAAAAADAzAP3/AAAAAAAAADA1APz/AAAAAAAAADA1AP3/AAAAAAAAADA3APz/AAAAAAAAADA3AP3/AAAAAAAAADA3AP7/AAAAAAAAADA5APz/AAAAAAAAADA5AP3/AAAAAAAAADA5AP7/AAAAAAAAADA5AP//AAAAAAAAADA5AAAAAAAAAAAAADA7APz/AAAAAAAAADA7AP3/AAAAAAAAADA7AP7/AAAAAAAAADA7AP//AAAAAAAAADA7AAAAAAAAAAAAADA7AAEAAAAAAAAAADA9APz/AAAAAAAAADA9AP3/AAAAAAAAADA9AP7/AAAAAAAAADA9AP//AAAAAAAAADA9AAAAAAAAAAAAADA9AAEAAAAAAAAAADA/APz/AAAAAAAAADA/AP3/AAAAAAAAADA/AP7/AAAAAAAAADA/AP//AAAAAAAAADA/AAAAAAAAAAAAADBCAPz/AAAAAAAAADBCAP3/AAAAAAAAADBCAAIAAAAAAAAAAABCAAMAAAAAAAAAAABCAAQAAAAAAAAAAABCAAUAAAAAAAAAAAA/AAUAAAAAAAAAAAA7AAUAAAAAAAAAAAA5AAUAAAAAAAAAAAA3AAUAAAAAAAAAAAA3AAQAAAAAAAAAAAA3AAMAAAAAAAAAAAA1AAUAAAAAAAAAAAA1AAQAAAAAAAAAAAA1AAMAAAAAAAAAAAAzAAUAAAAAAAAAAAAzAAQAAAAAAAAAAAAzAAMAAAAAAAAAAAAzAAIAAAAAAAAAAAAzAAEAAAAAAAAAAABHAAIAAAAAAAAAADBHAAEAAAAAAAAAADBHAAAAAAAAAAAAADBHAP7/AAAAAAAAADBHAP//AAAAAAAAADBHAP3/AAAAAAAAADBHAPz/AAAAAAAAADBJAAIAAAAAAAAAADBJAAEAAAAAAAAAADBJAAAAAAAAAAAAADBJAP//AAAAAAAAADBJAP7/AAAAAAAAADBJAP3/AAAAAAAAADBJAPz/AAAAAAAAADBNAP//AAAAAAAAADBNAP7/AAAAAAAAADBNAP3/AAAAAAAAADBNAPz/AAAAAAAAADBNAAMAAAAAAAAAAABNAAQAAAAAAAAAAABNAAUAAAAAAAAAAABLAPz/AAAAAAAAADBLAP3/AAAAAAAAADBLAP7/AAAAAAAAADBQAAUAAAAAAAAAAABQAAEAAAAAAAAAADBQAP//AAAAAAAAADBQAAAAAAAAAAAAADBQAP7/AAAAAAAAADBQAP3/AAAAAAAAADBQAPz/AAAAAAAAADBUAAUAAAAAAAAAAABUAAQAAAAAAAAAAABUAAMAAAAAAAAAAABUAAIAAAAAAAAAAABUAAEAAAAAAAAAAABUAAAAAAAAAAAAAABUAPz/AAAAAAAAADAgAAQAAAABAAEAAAAkAAMAAAABAAEAAAAnAAEAAAABAAEAAAAIAAMAAAABAAEAAAAMAAIAAAABAAEAAAAPAAAAAAABAAEAAAAXAAMAAAABAAEAAAAbAAAAAAABAAEAAAAqAP//AAABAAEAAAAzAAAAAAABAAEAAAA3AAIAAAABAAEAAAA7AAQAAAABAAEAAABNAAIAAAABAAEAAABQAAQAAAABAAEAAABUAP//AAABAAEAAABJAAMAAAABAAEAADBHAAMAAAABAAEAADBLAP//AAABAAEAADBNAAAAAAABAAEAADBQAAIAAAABAAEAADBUAP3/AAABAAEAADBCAP7/AAABAAEAADA/AAEAAAABAAEAADA7AAIAAAABAAEAADA5AAEAAAABAAEAADAzAP7/AAABAAEAADAxAP3/AAABAAEAADAqAP3/AAABAAEAADAnAP//AAABAAEAADAkAAEAAAABAAEAADAgAAIAAAABAAEAADAbAP7/AAABAAEAADAXAAEAAAABAAEAADAPAP7/AAABAAEAADAMAAAAAAABAAEAADAIAAEAAAABAAEAADA9AAIAAAABAAEAADBXAAUAAAAAAAAAAABXAAQAAAAAAAAAAABXAAMAAAAAAAAAAABXAAIAAAAAAAAAAABXAAEAAAAAAAAAAABaAAUAAAAAAAAAAABaAAQAAAAAAAAAAABaAAMAAAAAAAAAAABaAAIAAAAAAAAAAABaAAEAAAAAAAAAAABYAAUAAAAAAAAAAABYAAQAAAAAAAAAAABYAAMAAAAAAAAAAABYAAIAAAAAAAAAAABYAAEAAAAAAAAAAABcAAUAAAAAAAAAAABcAAQAAAAAAAAAAABcAAMAAAAAAAAAAABeAAUAAAAAAAAAAABeAAQAAAAAAAAAAABeAAMAAAAAAAAAAABeAAIAAAAAAAAAAABjAAUAAAAAAAAAAABjAAQAAAAAAAAAAABjAAMAAAAAAAAAAABlAAUAAAAAAAAAAABlAAQAAAAAAAAAAABlAAIAAAAAAAAAAABlAAMAAAAAAAAAAABlAAEAAAAAAAAAAABnAAUAAAAAAAAAAABnAAQAAAAAAAAAAABnAAMAAAAAAAAAAABnAAIAAAAAAAAAAABnAAEAAAAAAAAAAABpAAUAAAAAAAAAAABpAAQAAAAAAAAAAABpAAMAAAAAAAAAAABpAAIAAAAAAAAAAABrAAUAAAAAAAAAAABrAAQAAAAAAAAAAABrAAMAAAAAAAAAAABrAAIAAAAAAAAAAABrAAEAAAAAAAAAAABrAAAAAAAAAAAAAABrAP//AAAAAAAAAABtAAUAAAAAAAAAAABtAAQAAAAAAAAAAABtAAMAAAAAAAAAAABxAAUAAAAAAAAAAABxAAQAAAAAAAAAAABxAAMAAAAAAAAAAABxAAIAAAAAAAAAAABxAAAAAAAAAAAAAABxAAEAAAAAAAAAAAB0AAUAAAAAAAAAAAB0AAQAAAAAAAAAAAB0AAMAAAAAAAAAAAB2AAUAAAAAAAAAAAB2AAQAAAAAAAAAAAB4AAUAAAAAAAAAAAB4AAQAAAAAAAAAAAB4AAMAAAAAAAAAAAB6AAUAAAAAAAAAAAB6AAQAAAAAAAAAAAB9AAUAAAAAAAAAAAB9AAQAAAAAAAAAAAB9AAMAAAAAAAAAAAB9AAIAAAAAAAAAAAB9AAEAAAAAAAAAAAB9AAAAAAAAAAAAAAB/AAUAAAAAAAAAAAB/AAQAAAAAAAAAAAB/AAMAAAAAAAAAAACBAAUAAAAAAAAAAACDAAUAAAAAAAAAAACFAAUAAAAAAAAAAACHAAUAAAAAAAAAAACJAAUAAAAAAAAAAACLAAUAAAAAAAAAAACNAAUAAAAAAAAAAACNAAQAAAAAAAAAAACNAAMAAAAAAAAAAACNAP//AAAAAAAAADCNAP3/AAAAAAAAADCNAP7/AAAAAAAAADCNAPz/AAAAAAAAADCPAAUAAAAAAAAAAACPAAQAAAAAAAAAAACPAAMAAAAAAAAAAACPAAIAAAAAAAAAAACPAP3/AAAAAAAAADCPAPz/AAAAAAAAADCSAPz/AAAAAAAAADCSAP3/AAAAAAAAADCSAAEAAAAAAAAAAACSAAMAAAAAAAAAAACSAAIAAAAAAAAAAACSAAQAAAAAAAAAAACSAAUAAAAAAAAAAACUAAUAAAAAAAAAAACUAAQAAAAAAAAAAACUAAMAAAAAAAAAAACUAAIAAAAAAAAAAACUAAEAAAAAAAAAAACUAAAAAAAAAAAAAACUAPz/AAAAAAAAADCWAAUAAAAAAAAAAACWAAQAAAAAAAAAAACWAAMAAAAAAAAAAACWAAIAAAAAAAAAAACWAAEAAAAAAAAAAACWAP//AAAAAAAAAACWAAAAAAAAAAAAAACYAAAAAAAAAAAAAACYAAEAAAAAAAAAAACYAAMAAAAAAAAAAACYAAIAAAAAAAAAAACYAAQAAAAAAAAAAACYAAUAAAAAAAAAAACaAAEAAAAAAAAAAACaAAIAAAAAAAAAAACaAAMAAAAAAAAAAACaAAQAAAAAAAAAAACaAAUAAAAAAAAAAACdAAUAAAAAAAAAAACdAAQAAAAAAAAAAACdAAMAAAAAAAAAAACdAAIAAAAAAAAAAACdAAEAAAAAAAAAAACdAAAAAAAAAAAAAACdAP//AAAAAAAAAACfAAUAAAAAAAAAAACfAAQAAAAAAAAAAACfAAMAAAAAAAAAAACfAAIAAAAAAAAAAACfAAEAAAAAAAAAAACfAAAAAAAAAAAAAACfAPz/AAAAAAAAADChAAUAAAAAAAAAAAChAAQAAAAAAAAAAAChAAMAAAAAAAAAAAChAAIAAAAAAAAAAAChAAEAAAAAAAAAAACjAAUAAAAAAAAAAACjAAQAAAAAAAAAAACjAAMAAAAAAAAAAAClAAUAAAAAAAAAAAClAAQAAAAAAAAAAAClAAMAAAAAAAAAAACnAAUAAAAAAAAAAACnAAQAAAAAAAAAAACpAAUAAAAAAAAAAACpAAAAAAAAAAAAADCpAP//AAAAAAAAADCpAP7/AAAAAAAAADCpAP3/AAAAAAAAADCpAPz/AAAAAAAAADCnAAAAAAAAAAAAADCnAP//AAAAAAAAADCnAP7/AAAAAAAAADCnAP3/AAAAAAAAADCnAPz/AAAAAAAAADClAP//AAAAAAAAADClAP7/AAAAAAAAADClAP3/AAAAAAAAADClAPz/AAAAAAAAADCjAP7/AAAAAAAAADCjAP3/AAAAAAAAADCjAPz/AAAAAAAAADChAP3/AAAAAAAAADChAPz/AAAAAAAAADCrAAUAAAAAAAAAAACsAAUAAAAAAAAAAACtAAUAAAAAAAAAAACuAAUAAAAAAAAAAACvAAUAAAAAAAAAAACwAAUAAAAAAAAAAACxAAUAAAAAAAAAAACyAAUAAAAAAAAAAACzAAUAAAAAAAAAAAC0AAUAAAAAAAAAAAC1AAUAAAAAAAAAAAC2AAUAAAAAAAAAAAC3AAUAAAAAAAAAAACsAAEAAAAAAAAAADCtAAEAAAAAAAAAADCuAAEAAAAAAAAAADCvAAEAAAAAAAAAADCwAAEAAAAAAAAAADCxAAEAAAAAAAAAADCyAAEAAAAAAAAAADCzAAEAAAAAAAAAADC0AAEAAAAAAAAAADC1AAEAAAAAAAAAADC2AAEAAAAAAAAAADC5AAUAAAAAAAAAAAC5AAQAAAAAAAAAAAC5AAAAAAAAAAAAADC5AP//AAAAAAAAADC5AP7/AAAAAAAAADC5AP3/AAAAAAAAADC5APz/AAAAAAAAADC7AAAAAAAAAAAAADC7AP//AAAAAAAAADC7AP7/AAAAAAAAADC7AP3/AAAAAAAAADC7APz/AAAAAAAAADC7AAUAAAAAAAAAAAC+AAUAAAAAAAAAAAC+AAQAAAAAAAAAAAC+AAMAAAAAAAAAAAC+AP//AAAAAAAAADC+AP7/AAAAAAAAADC+AP3/AAAAAAAAADC+APz/AAAAAAAAADDAAAUAAAAAAAAAAADAAAQAAAAAAAAAAADAAAAAAAAAAAAAADDAAP//AAAAAAAAADDAAP7/AAAAAAAAADDAAP3/AAAAAAAAADDAAPz/AAAAAAAAADDDAAUAAAAAAAAAAADDAAQAAAAAAAAAAADDAAMAAAAAAAAAAADDAAIAAAAAAAAAAADDAP7/AAAAAAAAADDDAP3/AAAAAAAAADDDAPz/AAAAAAAAADDGAAUAAAAAAAAAAADGAAQAAAAAAAAAAADGAAMAAAAAAAAAAADGAP//AAAAAAAAADDGAP7/AAAAAAAAADDGAP3/AAAAAAAAADDGAPz/AAAAAAAAADDJAAUAAAAAAAAAAADJAAQAAAAAAAAAAADJAAMAAAAAAAAAAADJAP7/AAAAAAAAADDJAP3/AAAAAAAAADDJAPz/AAAAAAAAADDMAAUAAAAAAAAAAADMAAQAAAAAAAAAAADMAAMAAAAAAAAAAADMAP//AAAAAAAAADDMAP7/AAAAAAAAADDMAP3/AAAAAAAAADDMAPz/AAAAAAAAADDJAAIAAAAAAAAAAADPAAUAAAAAAAAAAADPAAEAAAAAAAAAADDPAAAAAAAAAAAAADDPAP//AAAAAAAAADDPAP7/AAAAAAAAADDPAP3/AAAAAAAAADDPAPz/AAAAAAAAADDRAAUAAAAAAAAAAADRAAQAAAAAAAAAAADRAAAAAAAAAAAAADDRAP//AAAAAAAAADDRAP7/AAAAAAAAADDRAP3/AAAAAAAAADDRAPz/AAAAAAAAADDTAAUAAAAAAAAAAADTAAQAAAAAAAAAAADTAAMAAAAAAAAAAADTAP//AAAAAAAAADDTAP7/AAAAAAAAADDTAP3/AAAAAAAAADDTAPz/AAAAAAAAADDVAAUAAAAAAAAAAADVAAQAAAAAAAAAAADVAAMAAAAAAAAAAADVAAIAAAAAAAAAAADVAP7/AAAAAAAAADDVAP3/AAAAAAAAADDVAPz/AAAAAAAAADBXAAAAAAABAAEAAABcAAIAAAABAAEAAABjAAIAAAABAAEAAABlAAAAAAABAAEAAABnAAAAAAABAAEAAABpAAEAAAABAAEAAABrAP7/AAABAAEAAABtAAIAAAABAAEAAABxAP//AAABAAEAAAB0AAIAAAABAAEAAAB2AAMAAAABAAEAAAB6AAMAAAABAAEAAAB9AP//AAABAAEAAAB/AAIAAAABAAEAAACBAAQAAAABAAEAAACDAAQAAAABAAEAAACFAAQAAAABAAEAAACHAAQAAAABAAEAAACJAAQAAAABAAEAAACLAAQAAAABAAEAAACNAAIAAAABAAEAAACSAAAAAAABAAEAAACUAP//AAABAAEAAACWAP7/AAABAAEAAACdAP7/AAABAAEAAACaAAAAAAABAAEAAACYAP//AAABAAEAAACfAP//AAABAAEAAAChAAAAAAABAAEAAACjAAIAAAABAAEAAAClAAIAAAABAAEAAACnAAMAAAABAAEAAACpAAQAAAABAAEAAACrAAQAAAABAAEAAACsAAQAAAABAAEAAACtAAQAAAABAAEAAACuAAQAAAABAAEAAACvAAQAAAABAAEAAACwAAQAAAABAAEAAACxAAQAAAABAAEAAACyAAQAAAABAAEAAACzAAQAAAABAAEAAAC0AAQAAAABAAEAAAC1AAQAAAABAAEAAAC2AAQAAAABAAEAAAC3AAQAAAABAAEAAAC5AAMAAAABAAEAAAC7AAQAAAABAAEAAAC+AAIAAAABAAEAAADAAAMAAAABAAEAAADDAAEAAAABAAEAAADGAAIAAAABAAEAAADJAAEAAAABAAEAAADMAAIAAAABAAEAAADPAAQAAAABAAEAAADRAAMAAAABAAEAAADTAAIAAAABAAEAAADVAAEAAAABAAEAAAB/AP3/AAAAAAAAADB/APz/AAAAAAAAADCCAP//AAAAAAAAADCCAP7/AAAAAAAAADCCAP3/AAAAAAAAADCCAPz/AAAAAAAAADCEAP//AAAAAAAAADCEAP7/AAAAAAAAADCEAP3/AAAAAAAAADCEAPz/AAAAAAAAADCGAP//AAAAAAAAADCGAP7/AAAAAAAAADCGAP3/AAAAAAAAADCGAPz/AAAAAAAAADCIAPz/AAAAAAAAADCIAP3/AAAAAAAAADCIAP7/AAAAAAAAADCIAP//AAAAAAAAADCKAPz/AAAAAAAAADCKAP3/AAAAAAAAADCKAP7/AAAAAAAAADCKAP//AAAAAAAAADCKAAAAAAAAAAAAADCKAAEAAAAAAAAAADB6AP//AAAAAAAAADB6AP7/AAAAAAAAADB6AP3/AAAAAAAAADB6APz/AAAAAAAAADB9APz/AAAAAAAAADB4APz/AAAAAAAAADB4AP3/AAAAAAAAADB4AP7/AAAAAAAAADB2AAAAAAAAAAAAADB2AP//AAAAAAAAADB2AP7/AAAAAAAAADB2AP3/AAAAAAAAADB2APz/AAAAAAAAADB0AP//AAAAAAAAADB0AP7/AAAAAAAAADB0AP3/AAAAAAAAADB0APz/AAAAAAAAADBxAPz/AAAAAAAAADBvAAQAAAAAAAAAADBvAAMAAAAAAAAAADBvAAIAAAAAAAAAADBvAAEAAAAAAAAAADBvAAUAAAAAAAAAADBvAAAAAAABAAEAAABnAPz/AAAAAAAAADBnAP3/AAAAAAAAADBlAPz/AAAAAAAAADBlAP3/AAAAAAAAADBXAPz/AAAAAAAAADBXAP3/AAAAAAAAADBYAPz/AAAAAAAAADBcAPz/AAAAAAAAADBcAP3/AAAAAAAAADBcAP7/AAAAAAAAADBeAPz/AAAAAAAAADBYAP3/AAACAAEAAABeAP3/AAACAAEAAABcAP//AAACAAEAAABXAP7/AAACAAEAAABlAP7/AAACAAEAAABnAP7/AAACAAEAAABxAP3/AAACAAEAAAB0AAAAAAACAAEAAAB2AAEAAAACAAEAAAB4AP//AAACAAEAAAB6AAAAAAACAAEAAAB9AP3/AAACAAEAAACIAAAAAAACAAEAAACGAAAAAAACAAEAAACEAAAAAAACAAEAAACCAAAAAAACAAEAAACKAAIAAAACAAEAAACNAAAAAAACAAEAAACPAP7/AAACAAEAAACSAP7/AAACAAEAAACUAP3/AAACAAEAAACfAP3/AAACAAEAAAChAP7/AAACAAEAAACjAP//AAACAAEAAAClAAAAAAACAAEAAACnAAEAAAACAAEAAACrAAIAAAACAAEAAACsAAIAAAACAAEAAACtAAIAAAACAAEAAACuAAIAAAACAAEAAACvAAIAAAACAAEAAACwAAIAAAACAAEAAACxAAIAAAACAAEAAACyAAIAAAACAAEAAACzAAIAAAACAAEAAAC0AAIAAAACAAEAAAC1AAIAAAACAAEAAAC2AAIAAAACAAEAAAC5AAEAAAACAAEAAAC7AAEAAAAAAAAAADC7AAIAAAACAAEAAAC+AAAAAAACAAEAAADAAAEAAAACAAEAAADDAP//AAACAAEAAADGAAAAAAACAAEAAADJAP//AAACAAEAAADMAAAAAAACAAEAAADPAAIAAAACAAEAAADRAAEAAAACAAEAAADTAAAAAAACAAEAAADVAP//AAACAAEAAABeAAEAAAABAAEAAAB4AAIAAAABAAEAAAB/AP7/AAABAAEAADCPAAEAAAABAAEAAACpAAEAAAACAAEAAABCAAEAAAABAAEAAAA/AAQAAAABAAEAAAA1AAIAAAABAAEAAAA5AAQAAAABAAEAAAAxAAAAAAABAAEAAABaAAAAAAABAAEAAABYAAAAAAABAAEAAAA1AP7/AAABAAEAADA3AP//AAABAAEAADA=")
+tile_set = SubResource("TileSet_m3akh")
+
+[node name="coin" type="Node" parent="." unique_id=948198265]
+
+[node name="Coin139" parent="coin" unique_id=532595086 instance=ExtResource("6_7mycd")]
+position = Vector2(13634.001, -56.000004)
+
+[node name="Coin140" parent="coin" unique_id=215804370 instance=ExtResource("6_7mycd")]
+position = Vector2(13703, -56.000004)
+
+[node name="Coin141" parent="coin" unique_id=636650021 instance=ExtResource("6_7mycd")]
+position = Vector2(13784.001, -56.000004)
+
+[node name="Coin142" parent="coin" unique_id=556444292 instance=ExtResource("6_7mycd")]
+position = Vector2(13864, -56)
+
+[node name="Coin143" parent="coin" unique_id=1095262814 instance=ExtResource("6_7mycd")]
+position = Vector2(13942, -56)
+
+[node name="Coin144" parent="coin" unique_id=1194757762 instance=ExtResource("6_7mycd")]
+position = Vector2(14024.001, -56.000004)
+
+[node name="Coin53" parent="coin" unique_id=636690014 instance=ExtResource("6_7mycd")]
+position = Vector2(6624, -48)
+
+[node name="Coin54" parent="coin" unique_id=1438947770 instance=ExtResource("6_7mycd")]
+position = Vector2(6808, -88)
+
+[node name="Coin55" parent="coin" unique_id=1806864832 instance=ExtResource("6_7mycd")]
+position = Vector2(7640, 104)
+
+[node name="Coin56" parent="coin" unique_id=2050705976 instance=ExtResource("6_7mycd")]
+position = Vector2(7792, -48)
+
+[node name="Coin57" parent="coin" unique_id=839554936 instance=ExtResource("6_7mycd")]
+position = Vector2(7952, -48)
+
+[node name="Coin58" parent="coin" unique_id=1468730018 instance=ExtResource("6_7mycd")]
+position = Vector2(8104, 48)
+
+[node name="Coin59" parent="coin" unique_id=1670479127 instance=ExtResource("6_7mycd")]
+position = Vector2(8248, -200)
+
+[node name="Coin60" parent="coin" unique_id=170047168 instance=ExtResource("6_7mycd")]
+position = Vector2(6936, -120)
+
+[node name="Coin61" parent="coin" unique_id=150907492 instance=ExtResource("6_7mycd")]
+position = Vector2(7032, 168)
+
+[node name="Coin62" parent="coin" unique_id=859106092 instance=ExtResource("6_7mycd")]
+position = Vector2(7256, -112)
+
+[node name="Coin63" parent="coin" unique_id=1215154697 instance=ExtResource("6_7mycd")]
+position = Vector2(7256, 40)
+
+[node name="Coin64" parent="coin" unique_id=1759751649 instance=ExtResource("6_7mycd")]
+position = Vector2(8408, 104)
+
+[node name="Coin65" parent="coin" unique_id=1174157915 instance=ExtResource("6_7mycd")]
+position = Vector2(8408, -16)
+
+[node name="Coin66" parent="coin" unique_id=1739445844 instance=ExtResource("6_7mycd")]
+position = Vector2(8408, -128)
+
+[node name="Coin67" parent="coin" unique_id=1897567135 instance=ExtResource("6_7mycd")]
+position = Vector2(8408, -240)
+
+[node name="Coin68" parent="coin" unique_id=796820807 instance=ExtResource("6_7mycd")]
+position = Vector2(8560, -56)
+
+[node name="Coin69" parent="coin" unique_id=1315171063 instance=ExtResource("6_7mycd")]
+position = Vector2(8712, -120)
+
+[node name="Coin70" parent="coin" unique_id=1697218395 instance=ExtResource("6_7mycd")]
+position = Vector2(8944, 144)
+
+[node name="Coin71" parent="coin" unique_id=920718641 instance=ExtResource("6_7mycd")]
+position = Vector2(9096, 216)
+
+[node name="Coin72" parent="coin" unique_id=1865815217 instance=ExtResource("6_7mycd")]
+position = Vector2(9256, 104)
+
+[node name="Coin73" parent="coin" unique_id=312620399 instance=ExtResource("6_7mycd")]
+position = Vector2(9408, 192)
+
+[node name="Coin74" parent="coin" unique_id=1340121536 instance=ExtResource("6_7mycd")]
+position = Vector2(9632, -112)
+
+[node name="Coin75" parent="coin" unique_id=269062852 instance=ExtResource("6_7mycd")]
+position = Vector2(9784, 56)
+
+[node name="Coin76" parent="coin" unique_id=829878964 instance=ExtResource("6_7mycd")]
+position = Vector2(10016, 80)
+
+[node name="Coin77" parent="coin" unique_id=1121869426 instance=ExtResource("6_7mycd")]
+position = Vector2(10176, 80)
+
+[node name="Coin78" parent="coin" unique_id=1979985389 instance=ExtResource("6_7mycd")]
+position = Vector2(10328, 80)
+
+[node name="Coin79" parent="coin" unique_id=930115039 instance=ExtResource("6_7mycd")]
+position = Vector2(10488, 80)
+
+[node name="Coin80" parent="coin" unique_id=1640374116 instance=ExtResource("6_7mycd")]
+position = Vector2(10712, 304)
+
+[node name="Coin81" parent="coin" unique_id=1781389903 instance=ExtResource("6_7mycd")]
+position = Vector2(10872, 112)
+
+[node name="Coin82" parent="coin" unique_id=927030372 instance=ExtResource("6_7mycd")]
+position = Vector2(11016, 8)
+
+[node name="Coin83" parent="coin" unique_id=1888836937 instance=ExtResource("6_7mycd")]
+position = Vector2(11248, -40)
+
+[node name="Coin84" parent="coin" unique_id=369120114 instance=ExtResource("6_7mycd")]
+position = Vector2(11408, -120)
+
+[node name="Coin85" parent="coin" unique_id=389918354 instance=ExtResource("6_7mycd")]
+position = Vector2(11552, -200)
+
+[node name="Coin86" parent="coin" unique_id=677212243 instance=ExtResource("6_7mycd")]
+position = Vector2(11720, -112)
+
+[node name="Coin87" parent="coin" unique_id=177339515 instance=ExtResource("6_7mycd")]
+position = Vector2(11880, -16)
+
+[node name="Coin88" parent="coin" unique_id=64406818 instance=ExtResource("6_7mycd")]
+position = Vector2(12096, -200)
+
+[node name="Coin89" parent="coin" unique_id=144579213 instance=ExtResource("6_7mycd")]
+position = Vector2(12248, -96)
+
+[node name="Coin90" parent="coin" unique_id=1904345090 instance=ExtResource("6_7mycd")]
+position = Vector2(12400, -8)
+
+[node name="Coin91" parent="coin" unique_id=1541732830 instance=ExtResource("6_7mycd")]
+position = Vector2(12560, 128)
+
+[node name="Coin92" parent="coin" unique_id=2138390979 instance=ExtResource("6_7mycd")]
+position = Vector2(12624, 0)
+
+[node name="Coin93" parent="coin" unique_id=1271557076 instance=ExtResource("6_7mycd")]
+position = Vector2(12712, 152)
+
+[node name="Coin94" parent="coin" unique_id=1800841341 instance=ExtResource("6_7mycd")]
+position = Vector2(12864, 216)
+
+[node name="Coin95" parent="coin" unique_id=1025617830 instance=ExtResource("6_7mycd")]
+position = Vector2(13016, 288)
+
+[node name="Coin96" parent="coin" unique_id=1462150452 instance=ExtResource("6_7mycd")]
+position = Vector2(13174, 288)
+
+[node name="Coin97" parent="coin" unique_id=558341103 instance=ExtResource("6_7mycd")]
+position = Vector2(13247, 288)
+
+[node name="Coin98" parent="coin" unique_id=1941126642 instance=ExtResource("6_7mycd")]
+position = Vector2(13327.001, 288)
+
+[node name="Coin99" parent="coin" unique_id=1077229520 instance=ExtResource("6_7mycd")]
+position = Vector2(13407, 288)
+
+[node name="Coin100" parent="coin" unique_id=1826965296 instance=ExtResource("6_7mycd")]
+position = Vector2(13479, 288)
+
+[node name="Coin101" parent="coin" unique_id=461956563 instance=ExtResource("6_7mycd")]
+position = Vector2(13559, 288)
+
+[node name="Coin102" parent="coin" unique_id=1532646305 instance=ExtResource("6_7mycd")]
+position = Vector2(13635, 288)
+
+[node name="Coin103" parent="coin" unique_id=2068086152 instance=ExtResource("6_7mycd")]
+position = Vector2(13711, 288)
+
+[node name="Coin104" parent="coin" unique_id=1483368597 instance=ExtResource("6_7mycd")]
+position = Vector2(13791, 288)
+
+[node name="Coin105" parent="coin" unique_id=1298210943 instance=ExtResource("6_7mycd")]
+position = Vector2(13855, 288)
+
+[node name="Coin106" parent="coin" unique_id=1783367328 instance=ExtResource("6_7mycd")]
+position = Vector2(13935, 288)
+
+[node name="Coin107" parent="coin" unique_id=2080872680 instance=ExtResource("6_7mycd")]
+position = Vector2(14007.001, 288)
+
+[node name="Coin108" parent="coin" unique_id=573774194 instance=ExtResource("6_7mycd")]
+position = Vector2(14079.001, 288)
+
+[node name="Coin109" parent="coin" unique_id=1069186629 instance=ExtResource("6_7mycd")]
+position = Vector2(14240, 200)
+
+[node name="Coin110" parent="coin" unique_id=1326442069 instance=ExtResource("6_7mycd")]
+position = Vector2(14392, 280)
+
+[node name="Coin111" parent="coin" unique_id=216935525 instance=ExtResource("6_7mycd")]
+position = Vector2(14624, 128)
+
+[node name="Coin112" parent="coin" unique_id=812855476 instance=ExtResource("6_7mycd")]
+position = Vector2(14776, 200)
+
+[node name="Coin113" parent="coin" unique_id=1138555566 instance=ExtResource("6_7mycd")]
+position = Vector2(15016, 32)
+
+[node name="Coin114" parent="coin" unique_id=1073654952 instance=ExtResource("6_7mycd")]
+position = Vector2(15232, 120)
+
+[node name="Coin115" parent="coin" unique_id=702950888 instance=ExtResource("6_7mycd")]
+position = Vector2(15480, 46)
+
+[node name="Coin116" parent="coin" unique_id=1997516369 instance=ExtResource("6_7mycd")]
+position = Vector2(15696, 128)
+
+[node name="Coin117" parent="coin" unique_id=1192369971 instance=ExtResource("6_7mycd")]
+position = Vector2(15928, 272)
+
+[node name="Coin118" parent="coin" unique_id=910972443 instance=ExtResource("6_7mycd")]
+position = Vector2(16088, 200)
+
+[node name="Coin119" parent="coin" unique_id=2025754788 instance=ExtResource("6_7mycd")]
+position = Vector2(16240, 120)
+
+[node name="Coin120" parent="coin" unique_id=1388610507 instance=ExtResource("6_7mycd")]
+position = Vector2(16384, 48)
+
+[node name="Coin121" parent="coin" unique_id=80436118 instance=ExtResource("6_7mycd")]
+position = Vector2(13173, 24)
+
+[node name="Coin122" parent="coin" unique_id=1461234100 instance=ExtResource("6_7mycd")]
+position = Vector2(13247.001, 24)
+
+[node name="Coin123" parent="coin" unique_id=2120505097 instance=ExtResource("6_7mycd")]
+position = Vector2(13326, 24)
+
+[node name="Coin124" parent="coin" unique_id=127883494 instance=ExtResource("6_7mycd")]
+position = Vector2(13408, 22)
+
+[node name="Coin125" parent="coin" unique_id=1493569474 instance=ExtResource("6_7mycd")]
+position = Vector2(13479, 24)
+
+[node name="Coin126" parent="coin" unique_id=1059705995 instance=ExtResource("6_7mycd")]
+position = Vector2(13558, 24)
+
+[node name="Coin127" parent="coin" unique_id=1048539041 instance=ExtResource("6_7mycd")]
+position = Vector2(13634.001, 24)
+
+[node name="Coin128" parent="coin" unique_id=1957301907 instance=ExtResource("6_7mycd")]
+position = Vector2(13704, 24)
+
+[node name="Coin129" parent="coin" unique_id=1777054507 instance=ExtResource("6_7mycd")]
+position = Vector2(13784, 24)
+
+[node name="Coin130" parent="coin" unique_id=220451608 instance=ExtResource("6_7mycd")]
+position = Vector2(13864, 22)
+
+[node name="Coin131" parent="coin" unique_id=1160943164 instance=ExtResource("6_7mycd")]
+position = Vector2(13943, 22)
+
+[node name="Coin132" parent="coin" unique_id=1414608373 instance=ExtResource("6_7mycd")]
+position = Vector2(14024, 24)
+
+[node name="Coin133" parent="coin" unique_id=190940829 instance=ExtResource("6_7mycd")]
+position = Vector2(13174.001, -56.000004)
+
+[node name="Coin134" parent="coin" unique_id=508978763 instance=ExtResource("6_7mycd")]
+position = Vector2(13247, -56.000004)
+
+[node name="Coin135" parent="coin" unique_id=980646048 instance=ExtResource("6_7mycd")]
+position = Vector2(13328.001, -56.000004)
+
+[node name="Coin136" parent="coin" unique_id=1924900436 instance=ExtResource("6_7mycd")]
+position = Vector2(13408, -56.000004)
+
+[node name="Coin137" parent="coin" unique_id=1531369 instance=ExtResource("6_7mycd")]
+position = Vector2(13480, -56)
+
+[node name="Coin138" parent="coin" unique_id=2006134660 instance=ExtResource("6_7mycd")]
+position = Vector2(13557, -56.000004)
+
+[node name="Coin52" parent="coin" unique_id=1263927279 instance=ExtResource("6_7mycd")]
+position = Vector2(960.00006, 128)
+
+[node name="Coin47" parent="coin" unique_id=1543702420 instance=ExtResource("6_7mycd")]
+position = Vector2(1544, -200.00002)
+
+[node name="Coin34" parent="coin" unique_id=1727619581 instance=ExtResource("6_7mycd")]
+position = Vector2(1543, -104)
+
+[node name="Coin35" parent="coin" unique_id=318931243 instance=ExtResource("6_7mycd")]
+position = Vector2(1656, -104)
+
+[node name="Coin36" parent="coin" unique_id=982437800 instance=ExtResource("6_7mycd")]
+position = Vector2(1319, 0)
+
+[node name="Coin37" parent="coin" unique_id=1023004768 instance=ExtResource("6_7mycd")]
+position = Vector2(1432, 0)
+
+[node name="Coin38" parent="coin" unique_id=1741839774 instance=ExtResource("6_7mycd")]
+position = Vector2(1543, 0)
+
+[node name="Coin39" parent="coin" unique_id=263018523 instance=ExtResource("6_7mycd")]
+position = Vector2(1656, 0)
+
+[node name="Coin40" parent="coin" unique_id=1559144425 instance=ExtResource("6_7mycd")]
+position = Vector2(6176, 296)
+
+[node name="Coin41" parent="coin" unique_id=989033785 instance=ExtResource("6_7mycd")]
+position = Vector2(6312, 184)
+
+[node name="Coin16" parent="coin" unique_id=1151664790 instance=ExtResource("6_7mycd")]
+position = Vector2(1432, 104)
+
+[node name="Coin17" parent="coin" unique_id=1005886827 instance=ExtResource("6_7mycd")]
+position = Vector2(1544.0001, 104.00001)
+
+[node name="Coin18" parent="coin" unique_id=1395941501 instance=ExtResource("6_7mycd")]
+position = Vector2(1656, 104)
+
+[node name="Coin24" parent="coin" unique_id=137218406 instance=ExtResource("6_7mycd")]
+position = Vector2(4720, 400)
+
+[node name="Coin25" parent="coin" unique_id=915343930 instance=ExtResource("6_7mycd")]
+position = Vector2(4792, 232)
+
+[node name="Coin26" parent="coin" unique_id=877476427 instance=ExtResource("6_7mycd")]
+position = Vector2(5096, 0)
+
+[node name="Coin27" parent="coin" unique_id=659460685 instance=ExtResource("6_7mycd")]
+position = Vector2(4992, 256)
+
+[node name="Coin19" parent="coin" unique_id=1899533843 instance=ExtResource("6_7mycd")]
+position = Vector2(3952, -32)
+
+[node name="Coin20" parent="coin" unique_id=313632095 instance=ExtResource("6_7mycd")]
+position = Vector2(4112, 48)
+
+[node name="Coin21" parent="coin" unique_id=1479557924 instance=ExtResource("6_7mycd")]
+position = Vector2(4255, 128)
+
+[node name="Coin22" parent="coin" unique_id=1242325936 instance=ExtResource("6_7mycd")]
+position = Vector2(4408, 200.00002)
+
+[node name="Coin23" parent="coin" unique_id=1531115722 instance=ExtResource("6_7mycd")]
+position = Vector2(4560, 264)
+
+[node name="Coin14" parent="coin" unique_id=31185380 instance=ExtResource("6_7mycd")]
+position = Vector2(3704.0002, -232.00002)
+
+[node name="Coin8" parent="coin" unique_id=1939226816 instance=ExtResource("6_7mycd")]
+position = Vector2(3800.0002, -120)
+
+[node name="Coin9" parent="coin" unique_id=1948986152 instance=ExtResource("6_7mycd")]
+position = Vector2(3368, 304)
+
+[node name="Coin10" parent="coin" unique_id=1073190770 instance=ExtResource("6_7mycd")]
+position = Vector2(3520.0002, 304)
+
+[node name="Coin11" parent="coin" unique_id=1951782599 instance=ExtResource("6_7mycd")]
+position = Vector2(3672, 304)
+
+[node name="Coin12" parent="coin" unique_id=1226333445 instance=ExtResource("6_7mycd")]
+position = Vector2(3368, -232)
+
+[node name="Coin" parent="coin" unique_id=1872167852 instance=ExtResource("6_7mycd")]
+position = Vector2(648, 208)
+
+[node name="Coin2" parent="coin" unique_id=1451868677 instance=ExtResource("6_7mycd")]
+position = Vector2(1800, 224)
+
+[node name="Coin3" parent="coin" unique_id=2095781620 instance=ExtResource("6_7mycd")]
+position = Vector2(2104, -8)
+
+[node name="Coin4" parent="coin" unique_id=914197663 instance=ExtResource("6_7mycd")]
+position = Vector2(2488, 304)
+
+[node name="Coin5" parent="coin" unique_id=599823668 instance=ExtResource("6_7mycd")]
+position = Vector2(2800, 224)
+
+[node name="Coin13" parent="coin" unique_id=1137668316 instance=ExtResource("6_7mycd")]
+position = Vector2(3519.0002, -232)
+
+[node name="Coin7" parent="coin" unique_id=1780955889 instance=ExtResource("6_7mycd")]
+position = Vector2(3264, -88)
+
+[node name="Coin6" parent="coin" unique_id=1724831997 instance=ExtResource("6_7mycd")]
+position = Vector2(3032, 72)
+
+[node name="Coin15" parent="coin" unique_id=1533389624 instance=ExtResource("6_7mycd")]
+position = Vector2(1318, 104)
+
+[node name="Coin28" parent="coin" unique_id=1812598165 instance=ExtResource("6_7mycd")]
+position = Vector2(5248, 376)
+
+[node name="Coin29" parent="coin" unique_id=1212788127 instance=ExtResource("6_7mycd")]
+position = Vector2(5368, 376)
+
+[node name="Coin30" parent="coin" unique_id=1032061470 instance=ExtResource("6_7mycd")]
+position = Vector2(5495, 376)
+
+[node name="Coin31" parent="coin" unique_id=2089545142 instance=ExtResource("6_7mycd")]
+position = Vector2(5624, 376)
+
+[node name="Coin32" parent="coin" unique_id=626946006 instance=ExtResource("6_7mycd")]
+position = Vector2(5768, 376)
+
+[node name="Coin33" parent="coin" unique_id=774830956 instance=ExtResource("6_7mycd")]
+position = Vector2(5952, 152)
+
+[node name="Coin42" parent="coin" unique_id=307176292 instance=ExtResource("6_7mycd")]
+position = Vector2(6576, -232)
+
+[node name="Coin43" parent="coin" unique_id=386024323 instance=ExtResource("6_7mycd")]
+position = Vector2(6480, -96)
+
+[node name="Coin44" parent="coin" unique_id=1853298464 instance=ExtResource("6_7mycd")]
+position = Vector2(6384, 24)
+
+[node name="Coin45" parent="coin" unique_id=981319532 instance=ExtResource("6_7mycd")]
+position = Vector2(1319, -104)
+
+[node name="Coin46" parent="coin" unique_id=734112753 instance=ExtResource("6_7mycd")]
+position = Vector2(1432, -104.00001)
+
+[node name="Coin48" parent="coin" unique_id=1285780687 instance=ExtResource("6_7mycd")]
+position = Vector2(1656.0001, -200)
+
+[node name="Coin49" parent="coin" unique_id=248007383 instance=ExtResource("6_7mycd")]
+position = Vector2(1432, -200)
+
+[node name="Coin50" parent="coin" unique_id=1652653013 instance=ExtResource("6_7mycd")]
+position = Vector2(1320, -200.00002)
+
+[node name="Coin51" parent="coin" unique_id=1142689021 instance=ExtResource("6_7mycd")]
+position = Vector2(1185, -24.000004)
