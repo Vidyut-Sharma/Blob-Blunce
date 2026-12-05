@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://xgmxfhn3y7m1" path="res://Scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://cvnvd16mlyqdt" path="res://Assets/Player/New Piskel (6) (1).png" id="2_i3pqv"]
 [ext_resource type="AudioStream" uid="uid://bjf1jwqp40bdu" path="res://Assets/SFX/jumop22.MP3" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://df7auj4q0h4yj" path="res://Assets/SFX/died.mp3" id="4_hqtel"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
 atlas = ExtResource("2_i3pqv")
@@ -60,3 +61,7 @@ shape = SubResource("CircleShape2D_gckpl")
 [node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=582756248]
 stream = ExtResource("3_i3pqv")
 volume_db = 0.486
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=1859553082]
+stream = ExtResource("4_hqtel")
+volume_db = 4.089
