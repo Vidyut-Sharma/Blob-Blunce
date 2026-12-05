@@ -18,7 +18,7 @@
 * No AI help was used whatsoever to draw the sprites, find the SFX and and the overall concept behind the game, i did not asked it for a " give me all the steps to make the Entire game " But instead i took help in chunks, adding feature after feature.
 * Also I Reused some assets from the incomplete game i made in Haven, that include the character and the background only. 
 
-I hope you like my game!! you can play it in Itch.io with this link:
+I hope you like my game!! you can play it in Itch.io with this link:  https://vidyut-sharma.itch.io/blob-bounce
 
 
 
